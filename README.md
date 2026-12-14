@@ -30,4 +30,6 @@ Sistema de linha de comando (CLI) desenvolvido em **Python** com **PostgreSQL** 
 2. Crie uma cópia do arquivo `.env.example` renomeada para `.env` e informe a senha do seu PostgreSQL em `PG_PASSWORD`.
 3. No terminal integrado do VS Code (**Terminal > Novo Terminal**), instale as dependências:
 ```bash
-pip install -r requirements.txt
+pip install -r requirements.txt ]
+```
+4. Abra o arquivo src/main.py e clique no botão Run Python File (Play) no canto superior direito (ou execute python -m src.main no terminal)
