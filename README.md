@@ -14,31 +14,22 @@ Sistema de linha de comando (CLI) desenvolvido em **Python** com **PostgreSQL** 
 - **Renovacao e ajuste de capacidade:** permite atualizar por data de renovacao + meses de vigencia, nova data de expiracao direta e/ou novo total de licencas (`>= licencas_em_uso`).
 - **Historico completo:** consulta alocacoes ativas e devolvidas com filtros opcionais por ID do software e responsavel.
 
-## Como executar o projeto
+## Como executar o projeto (pgAdmin + VS Code)
 
-### 1. Preparar o banco no PostgreSQL
+### 1. Baixar o projeto
+1. Clique no botao verde **Code** no topo deste repositorio e selecione **Download ZIP** (ou clone via Git).
+2. Extraia a pasta `gestao-licencas`.
 
-Crie o banco de dados e aplique o esquema e a carga inicial:
+### 2. Criar o banco de dados no pgAdmin (ou DBeaver)
+1. Abra o **pgAdmin 4** e crie um banco de dados chamado `gestao_licencas`.
+2. Abra a **Query Tool** nesse banco, carregue o arquivo `sql/schema.sql` e execute (**F5**).
+3. Em seguida, carregue o arquivo `sql/seed.sql` e execute (**F5**) para inserir a lista inicial de softwares e alocacoes.
 
+### 3. Configurar e rodar pelo VS Code
+1. Abra a pasta `gestao-licencas` no **VS Code** (**Arquivo > Abrir Pasta**).
+2. Crie uma copia do arquivo `.env.example` renomeada para `.env` e informe a senha do seu PostgreSQL em `PG_PASSWORD`.
+3. No terminal integrado do VS Code (**Terminal > Novo Terminal**), instale as dependencias:
 ```
-& "C:\Program Files\PostgreSQL\19\bin\psql.exe" -U postgres -c "CREATE DATABASE gestao_licencas;"
-& "C:\Program Files\PostgreSQL\19\bin\psql.exe" -U postgres -d gestao_licencas -f "sql\schema.sql"
-& "C:\Program Files\PostgreSQL\19\bin\psql.exe" -U postgres -d gestao_licencas -f "sql\seed.sql"
-```
-
-### 2. Configurar o ambiente Python e variaveis de ambiente
-
-```
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-Copy-Item ".env.example" ".env"
 ```
-
-Edite o arquivo `.env` e preencha `PG_PASSWORD` com a senha do seu usuario `postgres`.
-
-### 3. Rodar a aplicacao
-
-```
-python -m src.main
-```
+4. Abra o arquivo `src/main.py` e clique no botao **Run Python File (Play)** no canto superior direito (ou execute `python -m src.main` no terminal).

@@ -1,6 +1,7 @@
 import psycopg
 from psycopg import errors as pg_errors
-from src.licencas import (
+try:
+    from src.licencas import (
     alocar_licenca,
     cadastrar_software,
     devolver_licenca,
@@ -9,6 +10,16 @@ from src.licencas import (
     listar_status,
     renovar_licenca,
 )
+except ModuleNotFoundError:
+    from licencas import (
+        alocar_licenca,
+        cadastrar_software,
+        devolver_licenca,
+        listar_alocacoes_ativas,
+        listar_historico,
+        listar_status,
+        renovar_licenca,
+    )
 
 
 def _ler_inteiro(mensagem: str) -> int:

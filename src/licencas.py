@@ -1,6 +1,9 @@
 import calendar
 from datetime import date, datetime
-from src.db import get_connection
+try:
+    from src.db import get_connection
+except ModuleNotFoundError:
+    from db import get_connection
 
 
 def _parse_data_br(data_str: str) -> date:
